@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>indicLang</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0b1a33;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 60px;
+            font-size: 48px;
+            color: #4cc9f0;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            color: #ccc;
+        }
+
+        textarea {
+            width: 70%;
+            height: 120px;
+            margin-top: 30px;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #output {
+            margin-top: 30px;
+            font-size: 22px;
+            color: #00ff99;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>indicLang 🌍</h1>
+    <div class="subtitle">AI for Regional Indian Languages</div>
+
+    <textarea id="inputText" placeholder="Enter text..."></textarea>
+    <br>
+    <button onclick="translateText()">Translate</button>
+
+    <div id="output"></div>
+
+    <script>
+        function translateText() {
+            let text = document.getElementById("inputText").value;
+
+            fetch('/translate', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+        text: document.getElementById("inputText").value
+    })
+})
+.then(res => res.json())
+.then(data => {
+    document.getElementById("output").innerText = data.result;
+})
+.catch(err => {
+    console.error("ERROR:", err);
+    document.getElementById("output").innerText = "Server not found";
+});
+        }
+    </script>
+
+</body>
+</html>
